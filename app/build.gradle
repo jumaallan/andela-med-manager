@@ -1,86 +1,124 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 27
+namespace 'com.androidstudy.andelamedmanager'
+    compileSdkVersion 36
     defaultConfig {
         applicationId "com.androidstudy.andelamedmanager"
-        minSdkVersion 19
-        targetSdkVersion 27
+        minSdkVersion 21
+        targetSdk 36
         versionCode 1
         versionName "1.0"
         vectorDrawables.useSupportLibrary true
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
+
+
+    packaging {
+        resources {
+            excludes += ['META-INF/INDEX.LIST', 'META-INF/DEPENDENCIES']
+        }
+    }
+
     buildTypes {
+        debug {
+            debuggable true
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
 
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+        dataBinding true
+    }
+
+    viewBinding {
+        enabled = true
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    // AndroidX Replacements for old support libs
     implementation deps.support.appcompat
     implementation deps.support.design
-    implementation deps.support.support
-    implementation deps.support.supportV13
-    implementation deps.support.preferencesV7
-    implementation deps.support.preferencesV14
-    implementation deps.support.cardview
-    implementation deps.support.recyclerview
-    implementation deps.support.constraintLayout
-    //Room - Sqlite Wrapper
+
+    // Room - Sqlite Wrapper
     implementation deps.room.core
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
     annotationProcessor deps.room.compiler
-    implementation deps.room.lifecycleExtensions
-    //Butterknife - Bind Views
-    implementation deps.butterknife.core
-    annotationProcessor deps.butterknife.compiler
-    //RxJava and RxAndroid
+
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    implementation 'com.google.api-client:google-api-client-android:2.8.1'
+    implementation 'com.google.apis:google-api-services-drive:v3-rev20220815-2.0.0'
+    implementation 'com.google.api-client:google-api-client-gson:2.8.1'
+    implementation 'com.google.http-client:google-http-client-android:2.0.0'
+    implementation "androidx.work:work-runtime:2.10.3"
+    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
+
+    // RxJava and RxAndroid
     implementation deps.rxjava2
     implementation deps.rxandroid2
-    //Log - Replace the Android Log Class
+
+    // Log - Replace the Android Log Class
     implementation deps.timber
-    //My Lib -> Monitor Internet Connectivity
-    implementation deps.networkmanager
-    //Dagger 2 - Dependency Injection
+
+    // My Lib -> Monitor Internet Connectivity
+    implementation project(":networkmanager")
+
+    // Dagger 2 - Dependency Injection
     implementation deps.dagger.core
     annotationProcessor deps.dagger.compiler
     compileOnly deps.jsr250api
-    //Glide - Handle Images
+
+    // Glide - Handle Images
     implementation deps.glide.core
     annotationProcessor deps.glide.compiler
-    //Recycler View Snap Helper
+
+    // Recycler View Snap Helper
     implementation deps.snaphelper
+
     // Circular Profile ImageView
     implementation deps.circleImageView
+
     // Material Dialogs alt alert dialogs
     implementation deps.materialDialogs.core
+
     // Progress SnackBar
     implementation deps.snackProgressBar
-    //Google Auth
+
+    // Google Auth & Drive
     implementation deps.playServices.auth
-    //Google Drive Backup
     implementation deps.playServices.drive
+
     // State saving/restoring
     implementation deps.state.core
     annotationProcessor deps.state.processor
-    //Added Spark
-    implementation deps.spark
-    //Circular Progress Bar
-    //implementation deps.circleProgress
 
-    //Testing !!!
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'com.android.support.test:runner:1.0.1'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.1'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-contrib:2.2.2', {
-        exclude group: 'com.android.support', module: 'support-annotations'
-        exclude group: 'com.android.support', module: 'support-v4'
-        exclude group: 'com.android.support', module: 'design'
-        exclude group: 'com.android.support', module: 'recyclerview-v7'
+    // Added Spark
+    implementation deps.spark
+
+    // Circular Progress Bar
+    // implementation deps.circleProgress
+
+    // Testing !!!
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation('androidx.test.espresso:espresso-contrib:3.5.1') {
+        exclude group: 'androidx.annotation', module: 'annotation'
+        exclude group: 'androidx.legacy', module: 'legacy-support-v4'
+        exclude group: 'com.google.android.material', module: 'material'
+        exclude group: 'androidx.recyclerview', module: 'recyclerview'
     }
 }
 
